@@ -1,3 +1,10 @@
+<!--
+THESIS: A Skina é o ponto de encontro do bairro; não uma vitrine genérica de restaurante.
+OWN-WORLD: Carvão, vermelho da marca e amarelo queijo em superfícies editoriais de borda fina.
+STORY: Conheça pizzas, pastéis e batatas; escolha como receber e confirme o pedido no WhatsApp.
+FIRST VIEWPORT: Título amplo à esquerda, fotografia alta à direita e pedido visível sem rolar.
+FORM: Vitrine editorial assimétrica, seguida por cardápio filtrável e montador de pedido direto.
+-->
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -42,18 +49,17 @@
     [hidden] { display: none !important; }
     .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
     .icon { width: 18px; height: 18px; flex: 0 0 auto; stroke-width: 1.8; }
-    .eyebrow { margin: 0; color: var(--cheese); font-size: .71rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
     .section-heading { max-width: 690px; margin-bottom: 32px; }
-    .section-heading h2 { margin: 11px 0 12px; font: 700 clamp(2.4rem, 5vw, 4.1rem)/.98 var(--serif); letter-spacing: -.05em; }
+    .section-heading h2 { margin: 0 0 14px; font: 700 clamp(2.4rem, 5vw, 4.1rem)/.98 var(--serif); letter-spacing: -.05em; }
     .section-heading p:last-child { max-width: 590px; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.75; }
-    .section-heading .eyebrow { color: var(--red); }
+    :focus-visible { outline: 2px solid var(--cheese); outline-offset: 4px; }
 
     .scroll-progress { position: fixed; z-index: 20; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--red), var(--cheese)); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
     .topline { border-bottom: 1px solid var(--line); background: #100b0a; color: var(--muted); font-size: .7rem; }
-    .topline .wrap { min-height: 33px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .topline .wrap { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .topline p { margin: 0; }
     .topline strong { color: var(--text); }
-    .topline a { color: var(--cheese); font-weight: 800; text-decoration: none; }
+    .topline a { min-height: 44px; display: inline-flex; align-items: center; color: var(--cheese); font-weight: 800; text-decoration: none; }
 
     .site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: rgba(17, 13, 12, .76); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
     .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -70,7 +76,7 @@
     .google-seal { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); padding: 8px 10px; color: var(--text); font-size: .71rem; font-weight: 800; white-space: nowrap; }
     .google-seal .icon { width: 15px; height: 15px; color: var(--cheese); fill: var(--cheese); }
     .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a { color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+    .nav-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
     .nav-links a:hover { color: var(--text); }
     .button { min-height: 46px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; overflow: hidden; border: 1px solid transparent; padding: 0 17px; font-size: .8rem; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
     .button:hover { transform: translateY(-2px); }
@@ -82,8 +88,8 @@
 
     .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(58px, 8vw, 108px) 0 80px; background: radial-gradient(ellipse at 82% 45%, rgba(105,12,12,.3), transparent 42%), radial-gradient(ellipse at 17% 5%, rgba(234,179,8,.08), transparent 34%), var(--bg); }
     .hero:before { content: ""; position: absolute; z-index: -1; width: 450px; height: 450px; top: 0; left: 44%; border-radius: 50%; background: rgba(211,26,26,.1); filter: blur(100px); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr); align-items: center; gap: clamp(34px, 6vw, 84px); }
-    .hero-copy { max-width: 610px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); align-items: center; gap: clamp(34px, 6vw, 84px); }
+    .hero-copy { max-width: 610px; min-width: 0; }
     .hero-copy > * { animation: hero-enter .75s cubic-bezier(.2,.8,.2,1) both; }
     .hero-copy > :nth-child(1) { animation-delay: .08s; }
     .hero-copy > :nth-child(2) { animation-delay: .16s; }
@@ -93,15 +99,11 @@
     .hero-copy > :nth-child(6) { animation-delay: .48s; }
     .hero h1 { margin: 16px 0 19px; font: 800 clamp(3.2rem, 7.4vw, 6.35rem)/.91 var(--serif); letter-spacing: -.075em; }
     .hero h1 span { color: var(--red); }
-    .hero-lead { max-width: 490px; margin: 0; color: #d3c7be; font-size: clamp(1rem, 1.6vw, 1.14rem); line-height: 1.78; }
+    .hero-lead { width: 100%; max-width: 490px; min-width: 0; margin: 0; color: #d3c7be; font-size: clamp(1rem, 1.6vw, 1.14rem); line-height: 1.78; overflow-wrap: break-word; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 15px 22px; margin-top: 27px; color: var(--muted); font-size: .75rem; font-weight: 700; }
     .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
     .hero-meta .icon { color: var(--cheese); }
-    .open-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; border: 1px solid var(--line); padding: 9px 11px; background: rgba(25,19,18,.74); font-size: .73rem; font-weight: 800; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #8c817b; }
-    .open-status.is-open .status-dot { background: #49c27e; box-shadow: 0 0 0 4px rgba(73,194,126,.13); }
-    .open-status.is-open { border-color: rgba(73,194,126,.36); }
     .hero-photo-wrap { min-height: 490px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #261b17; box-shadow: 0 30px 90px rgba(0,0,0,.4); animation: hero-enter .9s .22s cubic-bezier(.2,.8,.2,1) both; }
     .hero-photo-wrap:before { content: ""; position: absolute; z-index: 1; inset: 35% 0 0; background: linear-gradient(transparent, rgba(17,13,12,.88)); pointer-events: none; }
     .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 8s ease; }
@@ -120,12 +122,11 @@
     .menu-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
     .menu-heading-row .section-heading { margin-bottom: 30px; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
-    .filter-btn { min-height: 40px; border: 1px solid var(--line); padding: 0 14px; background: transparent; color: var(--muted); font-size: .74rem; font-weight: 800; cursor: pointer; transition: background .22s, color .22s, border-color .22s, transform .22s; }
+    .filter-btn { min-height: 44px; border: 1px solid var(--line); padding: 0 14px; background: transparent; color: var(--muted); font-size: .74rem; font-weight: 800; cursor: pointer; transition: background .22s, color .22s, border-color .22s, transform .22s; }
     .filter-btn:hover { transform: translateY(-2px); border-color: rgba(234,179,8,.5); color: var(--text); }
     .filter-btn[aria-pressed="true"] { border-color: var(--red); background: var(--red); color: white; }
     .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; perspective: 1000px; }
-    .menu-card { min-height: 270px; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; border: 1px solid var(--line); padding: 21px; background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 58%), var(--surface); transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)); transform-style: preserve-3d; transition: border-color .25s ease, box-shadow .25s ease, transform .24s ease, opacity .25s ease; will-change: transform; }
-    .menu-card:before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: linear-gradient(transparent, var(--red), var(--cheese), transparent); opacity: .8; }
+    .menu-card { min-height: 230px; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; overflow: hidden; border: 1px solid var(--line); padding: 21px; background: radial-gradient(ellipse at 100% 0, rgba(211,26,26,.1), transparent 55%), var(--surface); transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px)); transform-style: preserve-3d; transition: border-color .25s ease, box-shadow .25s ease, transform .24s ease, opacity .25s ease; }
     .menu-card:hover { --lift: -5px; border-color: rgba(234,179,8,.62); box-shadow: 0 17px 40px rgba(0,0,0,.28), 0 0 22px rgba(211,26,26,.1); }
     .menu-card.card-enter { animation: card-enter .38s cubic-bezier(.2,.75,.25,1) both; }
     .menu-card[hidden] { display: none; }
@@ -135,23 +136,23 @@
     .dish-icon .icon { width: 17px; height: 17px; }
     .menu-card h3 { margin: 20px 0 9px; font: 700 1.55rem/1.1 var(--serif); letter-spacing: -.025em; }
     .menu-card p { margin: 0; color: var(--muted); font-size: .79rem; line-height: 1.65; }
-    .menu-order { min-height: 39px; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; border: 1px solid rgba(211,26,26,.62); padding: 0 12px; background: rgba(211,26,26,.08); color: #ff7770; font-size: .72rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .menu-order { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; border: 1px solid rgba(211,26,26,.62); padding: 0 12px; background: rgba(211,26,26,.08); color: #ff7770; font-size: .72rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
     .menu-order:hover { transform: translateY(-2px); background: var(--red); color: white; }
     .menu-order .icon { width: 15px; height: 15px; }
     .menu-note { margin: 18px 0 0; color: var(--muted); font-size: .72rem; }
 
     .about-section { position: relative; overflow: hidden; padding: 83px 0; border-block: 1px solid var(--line); background: radial-gradient(ellipse at 88% 40%, rgba(105,12,12,.24), transparent 40%), #17100f; }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(30px, 8vw, 100px); }
-    .about-copy h2 { margin: 12px 0 15px; font: 700 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -.05em; }
-    .about-copy p:not(.eyebrow) { color: var(--muted); font-size: .88rem; line-height: 1.8; }
+    .about-copy h2 { margin: 0 0 15px; font: 700 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -.05em; }
+    .about-copy p { color: var(--muted); font-size: .88rem; line-height: 1.8; }
     .about-rating { display: flex; align-items: center; gap: 17px; border: 1px solid var(--line); padding: 19px; background: rgba(17,13,12,.55); }
     .rating-number { font: 800 4rem/.9 var(--serif); letter-spacing: -.07em; }
     .rating-stars { display: flex; gap: 3px; margin-bottom: 6px; color: var(--cheese); }
     .rating-stars .icon { width: 15px; height: 15px; fill: currentColor; }
     .rating-copy strong { display: block; font-size: .81rem; }
     .rating-copy span { display: block; margin-top: 5px; color: var(--muted); font-size: .7rem; }
-    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .about-point { border: 1px solid var(--line); padding: 15px; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-top: 16px; }
+    .about-point { border-top: 1px solid var(--line); padding: 15px 0 0; }
     .about-point .icon { color: var(--cheese); }
     .about-point strong { display: block; margin-top: 9px; font: 700 1rem var(--serif); }
     .about-point span { display: block; margin-top: 5px; color: var(--muted); font-size: .7rem; line-height: 1.5; }
@@ -159,11 +160,10 @@
     .order-section { padding: 95px 0; background: #0e0a09; }
     .order-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(30px, 7vw, 90px); }
     .order-intro { position: sticky; top: 110px; }
-    .order-intro .eyebrow { color: var(--cheese); }
-    .order-intro h2 { margin: 13px 0; font: 700 clamp(2.6rem, 5vw, 4.3rem)/.96 var(--serif); letter-spacing: -.055em; }
-    .order-intro > p:not(.eyebrow) { max-width: 440px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
+    .order-intro h2 { margin: 0 0 13px; font: 700 clamp(2.6rem, 5vw, 4.3rem)/.96 var(--serif); letter-spacing: -.055em; }
+    .order-intro > p { max-width: 440px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
     .order-shortcuts { display: grid; gap: 9px; margin-top: 28px; }
-    .order-shortcuts a { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
+    .order-shortcuts a { min-height: 44px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .78rem; font-weight: 700; text-decoration: none; }
     .order-shortcuts a:hover { color: var(--cheese); }
     .order-shortcuts .icon { color: var(--cheese); }
     .builder { border: 1px solid var(--line); padding: clamp(19px, 4vw, 34px); background: var(--surface); box-shadow: 0 24px 70px rgba(0,0,0,.23); }
@@ -171,19 +171,20 @@
     .builder-step + .builder-step { padding-top: 20px; }
     .builder-step:last-of-type { border-bottom: 0; }
     .step-title { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: .78rem; font-weight: 800; }
-    .step-number { width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid rgba(234,179,8,.42); border-radius: 50%; color: var(--cheese); font-size: .66rem; }
+    .step-number { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid rgba(234,179,8,.42); border-radius: 50%; color: var(--cheese); font-size: .66rem; }
     .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .choice-btn { min-height: 40px; border: 1px solid var(--line); padding: 0 12px; background: #130f0e; color: var(--muted); font-size: .72rem; font-weight: 800; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .2s; }
+    .choice-btn { min-height: 44px; border: 1px solid var(--line); padding: 0 12px; background: #130f0e; color: var(--muted); font-size: .72rem; font-weight: 800; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .2s; }
     .choice-btn:hover { transform: translateY(-1px); border-color: rgba(234,179,8,.5); color: var(--text); }
     .choice-btn[aria-pressed="true"] { border-color: var(--cheese); background: rgba(234,179,8,.11); color: var(--cheese); }
     .flavor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .builder-label { display: grid; gap: 7px; color: var(--muted); font-size: .7rem; font-weight: 700; }
-    .builder select, .builder textarea { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 0; padding: 10px 11px; outline: 0; background: #120e0d; color: var(--text); font-size: .76rem; }
-    .builder select:focus, .builder textarea:focus { border-color: var(--cheese); }
+    .builder input, .builder select, .builder textarea { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 0; padding: 10px 11px; outline: 0; background: #120e0d; color: var(--text); font-size: .76rem; }
+    .builder input:focus, .builder select:focus, .builder textarea:focus { border-color: var(--cheese); }
+    .builder input:focus-visible, .builder select:focus-visible, .builder textarea:focus-visible { outline: 2px solid var(--cheese); outline-offset: 2px; }
     .builder textarea { min-height: 73px; resize: vertical; }
     .builder-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; margin-top: 19px; }
     .quantity-field { max-width: 140px; }
-    .order-preview { margin-top: 19px; border-left: 2px solid var(--cheese); padding: 12px 14px; background: rgba(234,179,8,.06); }
+    .order-preview { margin-top: 19px; border-block: 1px solid rgba(234,179,8,.38); padding: 12px 0; background: transparent; }
     .order-preview strong { display: block; color: var(--cheese); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
     .order-preview p { margin: 7px 0 0; color: #e8ddd4; font-size: .76rem; line-height: 1.65; white-space: pre-line; }
     .builder-submit { width: 100%; margin-top: 15px; background: var(--green); color: white; }
@@ -197,30 +198,27 @@
     .visit-card p { color: var(--muted); font-size: .8rem; line-height: 1.75; }
     .visit-card a:not(.button) { color: var(--text); text-decoration-color: var(--red); text-underline-offset: 3px; }
     .map-frame { width: 100%; min-height: 270px; display: block; margin-top: 15px; border: 1px solid var(--line); background: var(--surface-raised); }
-    .hours-note { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 10px 11px; color: var(--text); font-size: .72rem; }
-    .hours-note .icon { color: var(--cheese); }
+    .service-note { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 10px 11px; color: var(--text); font-size: .72rem; }
+    .service-note .icon { color: var(--cheese); }
     .contact-links { display: grid; gap: 12px; margin-top: 19px; }
-    .contact-links a { display: inline-flex; align-items: center; gap: 9px; font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .contact-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; font-size: .8rem; font-weight: 700; text-decoration: none; }
     .contact-links .icon { color: var(--cheese); }
     .social-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
-    .social-links a { min-height: 39px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 0 11px; color: var(--muted) !important; font-size: .72rem; font-weight: 700; text-decoration: none !important; }
+    .social-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 0 11px; color: var(--muted) !important; font-size: .72rem; font-weight: 700; text-decoration: none !important; }
     .social-links a:hover { border-color: var(--cheese); color: var(--cheese) !important; }
-    .payment-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
-    .payment-pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); padding: 8px 10px; color: var(--muted); font-size: .68rem; }
-    .payment-pill .icon { width: 15px; height: 15px; color: var(--cheese); }
 
     footer { border-top: 1px solid var(--line); padding: 24px 0; background: #0e0a09; }
     .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .footer-row p { margin: 0; color: var(--muted); font-size: .7rem; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { color: var(--muted); font-size: .72rem; font-weight: 700; text-decoration: none; }
+    .footer-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); font-size: .72rem; font-weight: 700; text-decoration: none; }
     .footer-links a:hover { color: var(--cheese); }
 
     .modal-backdrop { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgba(5,3,3,.78); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
     .modal-backdrop[hidden] { display: none; }
     .profile-modal { width: min(100%, 470px); position: relative; border: 1px solid rgba(234,179,8,.36); padding: clamp(22px, 5vw, 35px); background: #1b1311; box-shadow: 0 25px 100px rgba(0,0,0,.55), 0 0 40px rgba(211,26,26,.12); }
     .profile-modal.is-entering { animation: spring-in .58s cubic-bezier(.2,1.35,.42,1) both; }
-    .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; cursor: pointer; }
     .profile-brand { display: flex; align-items: center; gap: 15px; padding-right: 28px; }
     .profile-logo-wrap { width: 74px; height: 74px; display: grid; place-items: center; flex: 0 0 auto; border: 2px solid var(--cheese); border-radius: 50%; padding: 4px; background: rgba(234,179,8,.08); box-shadow: 0 0 24px rgba(234,179,8,.14); }
     .profile-logo { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--surface-raised); color: var(--cheese); }
@@ -231,7 +229,7 @@
     .profile-rating .icon { color: var(--cheese); fill: var(--cheese); }
     .profile-address { color: var(--muted); font-size: .78rem; line-height: 1.7; }
     .profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 19px; }
-    .profile-actions a { min-height: 43px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 9px; color: var(--text); font-size: .72rem; font-weight: 700; text-decoration: none; transition: border-color .2s, color .2s; }
+    .profile-actions a { min-height: 44px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 9px; color: var(--text); font-size: .72rem; font-weight: 700; text-decoration: none; transition: border-color .2s, color .2s; }
     .profile-actions a:hover { border-color: var(--cheese); color: var(--cheese); }
     .profile-actions .profile-wa { grid-column: 1 / -1; justify-content: center; border-color: var(--green); background: var(--green); color: white; }
     .profile-actions .profile-wa:hover { border-color: #17784a; background: #17784a; color: white; }
@@ -262,7 +260,7 @@
     @media (max-width: 650px) {
       html { scroll-padding-top: 74px; }
       .wrap { width: min(var(--wrap), calc(100% - 30px)); }
-      .topline .wrap { min-height: 31px; font-size: .63rem; }
+      .topline .wrap { min-height: 44px; flex-wrap: wrap; font-size: .63rem; }
       .topline p { max-width: 65%; }
       .site-header { top: 0; }
       .nav { min-height: 70px; gap: 9px; }
@@ -272,11 +270,14 @@
       .brand-copy strong { font-size: 1.02rem; }
       .brand-copy span { font-size: .55rem; letter-spacing: .08em; }
       .nav-right { gap: 8px; }
+      .nav-right > .google-seal { display: none; }
       .google-seal { gap: 4px; padding: 7px; font-size: .65rem; }
-      .nav-links .button { min-height: 40px; padding-inline: 10px; font-size: .69rem; }
+      .nav-links .button { min-height: 44px; padding-inline: 10px; font-size: .69rem; }
       .hero { padding: 48px 0 50px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-      .hero h1 { font-size: clamp(3.2rem, 15vw, 5.2rem); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .hero-copy { width: 100%; }
+      .hero-lead { max-width: 100%; }
+      .hero h1 { font-size: clamp(3rem, 13vw, 4.8rem); }
       .hero-photo-wrap { min-height: 330px; }
       .photo-caption { right: 14px; bottom: 15px; left: 14px; }
       .photo-caption strong { font-size: 1.25rem; }
@@ -286,17 +287,17 @@
       .menu-heading-row { display: block; }
       .menu-heading-row > .button { margin: -10px 0 22px; }
       .filters { gap: 7px; }
-      .filter-btn { min-height: 38px; padding-inline: 11px; font-size: .68rem; }
+      .filter-btn { min-height: 44px; padding-inline: 11px; font-size: .68rem; }
       .menu-grid { gap: 9px; }
-      .menu-card { min-height: 255px; padding: 15px; }
+      .menu-card { min-height: 230px; padding: 15px; }
       .menu-card h3 { margin-top: 15px; font-size: 1.25rem; }
       .menu-card p { font-size: .72rem; }
-      .menu-order { min-height: 37px; padding-inline: 9px; font-size: .67rem; }
+      .menu-order { min-height: 44px; padding-inline: 9px; font-size: .67rem; }
       .about-section { padding: 65px 0; }
       .about-grid { grid-template-columns: 1fr; gap: 24px; }
       .order-section { padding: 69px 0; }
       .builder { padding: 17px; }
-      .choice-btn { min-height: 38px; padding-inline: 10px; font-size: .67rem; }
+      .choice-btn { min-height: 44px; padding-inline: 10px; font-size: .67rem; }
       .flavor-grid { grid-template-columns: 1fr; }
       .builder-bottom { grid-template-columns: 1fr; }
       .quantity-field { max-width: none; }
@@ -305,7 +306,11 @@
       .footer-row { align-items: flex-start; flex-direction: column; }
       .footer-links { gap: 12px; }
     }
-    @media (max-width: 390px) {
+    @media (max-width: 430px) {
+      .topline .wrap { flex-wrap: wrap; }
+      .topline p { max-width: none; }
+      .nav-right > .google-seal { display: none; }
+      .brand-copy span { display: none; }
       .google-seal { font-size: .58rem; }
       .google-seal .icon { width: 13px; height: 13px; }
       .nav-links .button { gap: 5px; padding-inline: 8px; font-size: .63rem; }
@@ -323,8 +328,8 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="topline">
     <div class="wrap">
-      <p><strong>Terça a domingo</strong> · 18h30 às 23h · fechamos às segundas</p>
-      <a href="tel:+551935422251">Disk entregas: (19) 3542-2251</a>
+      <p><strong>José Ometto</strong> · Araras - SP</p>
+      <a href="https://wa.me/5519986053440" target="_blank" rel="noopener noreferrer">Peça pelo WhatsApp</a>
     </div>
   </div>
 
@@ -354,9 +359,8 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Pizzaria · Pastelaria · Araras-SP</p>
           <h1>Forno aceso.<br><span>Mesa cheia.</span></h1>
-          <p class="hero-lead">Pizzas bem recheadas, pastéis fritos na hora e a batata recheada que virou queridinha da cidade. Do nosso salão para a sua casa.</p>
+          <p class="hero-lead">Pizzas tradicionais e especiais, pastéis fritos na hora e batatas recheadas. No salão com a família, no balcão ou em casa.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#pedido"><i class="icon" data-lucide="flame"></i> Monte seu pedido</a>
             <a class="button button-outline" href="#cardapio"><i class="icon" data-lucide="book-open"></i> Ver cardápio</a>
@@ -364,15 +368,15 @@
           <div class="hero-meta">
             <span><i class="icon" data-lucide="users"></i> Salão para famílias e grupos</span>
             <span><i class="icon" data-lucide="bike"></i> Delivery e retirada</span>
+            <span><i class="icon" data-lucide="star"></i> 4,6 no Google</span>
           </div>
-          <div class="open-status" id="open-status" aria-live="polite"><span class="status-dot"></span><span id="open-status-text">Terça a domingo · 18h30–23h</span></div>
         </div>
         <div class="hero-photo-wrap" data-reveal>
-          <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="Pizza artesanal coberta de queijo e ingredientes frescos" fetchpriority="high">
+          <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="Pizza servida à mesa" fetchpriority="high">
           <div class="hero-stamp">FEITA<br>NA SKINA</div>
           <div class="photo-caption">
-            <div><strong>Um pedaço puxa o outro.</strong><span>Receita de casa, para comer junto.</span></div>
-            <span class="google-seal"><i class="icon" data-lucide="star"></i> 4,6</span>
+            <div><strong>Pizzas, pastéis e batatas.</strong><span>Escolha o seu e chama a Skina.</span></div>
+            <span class="google-seal"><i class="icon" data-lucide="star"></i> 4,6 Google</span>
           </div>
         </div>
       </div>
@@ -381,10 +385,10 @@
     <section class="marquee" aria-label="Destaques da Skina">
       <div class="marquee-track">
         <div class="marquee-set">
-          <span>Pizzas especiais</span><i class="marquee-dot"></i><span>Pastéis na hora</span><i class="marquee-dot"></i><span>Batatas recheadas</span><i class="marquee-dot"></i><span>Salão familiar</span><i class="marquee-dot"></i><span>Delivery rápido</span><i class="marquee-dot"></i>
+          <span>Pizzas especiais</span><i class="marquee-dot"></i><span>Pastéis na hora</span><i class="marquee-dot"></i><span>Batatas recheadas</span><i class="marquee-dot"></i><span>Salão familiar</span><i class="marquee-dot"></i><span>Delivery no José Ometto</span><i class="marquee-dot"></i>
         </div>
         <div class="marquee-set" aria-hidden="true">
-          <span>Pizzas especiais</span><i class="marquee-dot"></i><span>Pastéis na hora</span><i class="marquee-dot"></i><span>Batatas recheadas</span><i class="marquee-dot"></i><span>Salão familiar</span><i class="marquee-dot"></i><span>Delivery rápido</span><i class="marquee-dot"></i>
+          <span>Pizzas especiais</span><i class="marquee-dot"></i><span>Pastéis na hora</span><i class="marquee-dot"></i><span>Batatas recheadas</span><i class="marquee-dot"></i><span>Salão familiar</span><i class="marquee-dot"></i><span>Delivery no José Ometto</span><i class="marquee-dot"></i>
         </div>
       </div>
     </section>
@@ -393,9 +397,8 @@
       <div class="wrap">
         <div class="menu-heading-row" data-reveal>
           <div class="section-heading">
-            <p class="eyebrow">Feito na hora, do nosso jeito</p>
             <h2>O que vai pra mesa hoje?</h2>
-            <p>Dos sabores clássicos da pizza da casa aos pastéis sequinhos e batatas caprichadas. Escolha um item e peça direto no WhatsApp.</p>
+            <p>Pizzas da casa, pastéis fritos na hora e batatas recheadas. Escolha um item e confirme os detalhes pelo WhatsApp.</p>
           </div>
           <a class="button button-outline" href="#pedido">Quero montar meu pedido <i class="icon" data-lucide="arrow-down"></i></a>
         </div>
@@ -407,75 +410,67 @@
         </div>
         <div class="menu-grid">
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Especial da casa</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>Skina</h3><p>Mussarela, presunto, calabresa, palmito, milho, ervilha, cheddar, cebola, tomate, frango, ovos, azeitona e orégano.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>Skina</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza Skina"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Especial</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>À Moda da Casa</h3><p>Mussarela, milho, ervilha, palmito, lombo canadense, bacon, azeitona e orégano.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>À Moda da Casa</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza À Moda da Casa"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Especial</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>Americana</h3><p>Presunto, mussarela, ovos, ervilha, palmito, milho, calabresa, bacon, azeitona e orégano.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>Americana</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza Americana"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Tradicional</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>Calabresa</h3><p>Calabresa com mussarela: um clássico feito para dividir.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>Calabresa</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza Calabresa com Mussarela"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Tradicional</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>Portuguesa</h3><p>Uma das preferidas para reunir todo mundo à mesa.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>Portuguesa</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza Portuguesa"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pizzas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Especial da casa</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
-            <div><h3>Frango com Catupiry</h3><p>Frango, mussarela, bacon, palmito, tomate, catupiry, azeitona e orégano.</p></div>
+            <div class="dish-top"><span class="dish-tag">Pizza</span><span class="dish-icon"><i class="icon" data-lucide="pizza"></i></span></div>
+            <div><h3>Frango com Catupiry</h3></div>
             <button class="menu-order" type="button" data-quick-order="Pizza Frango com Catupiry"><i class="icon" data-lucide="message-circle"></i> Pedir este sabor</button>
           </article>
           <article class="menu-card" data-category="pasteis" data-reveal>
             <div class="dish-top"><span class="dish-tag">Frito na hora</span><span class="dish-icon"><i class="icon" data-lucide="sandwich"></i></span></div>
-            <div><h3>Pastéis salgados</h3><p>Queijo, carne, bauru, pizza, frango com catupiry, calabresa e outros recheios.</p></div>
+            <div><h3>Pastéis</h3><p>Fritos na hora. Consulte os sabores disponíveis diretamente com a equipe.</p></div>
             <button class="menu-order" type="button" data-quick-order="Pastel salgado — informar sabor"><i class="icon" data-lucide="message-circle"></i> Pedir um pastel</button>
           </article>
-          <article class="menu-card" data-category="pasteis" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Pastel doce</span><span class="dish-icon"><i class="icon" data-lucide="cookie"></i></span></div>
-            <div><h3>Pra fechar com doce</h3><p>Consulte sabores doces disponíveis e escolha o seu pelo WhatsApp.</p></div>
-            <button class="menu-order" type="button" data-quick-order="Pastel doce — consultar sabores"><i class="icon" data-lucide="message-circle"></i> Pedir um pastel</button>
-          </article>
           <article class="menu-card" data-category="batatas" data-reveal>
-            <div class="dish-top"><span class="dish-tag">Queridinha da casa</span><span class="dish-icon"><i class="icon" data-lucide="flame"></i></span></div>
-            <div><h3>Batata Recheada</h3><p>Bem servida e elogiada pelos clientes como uma das melhores da cidade. Consulte os recheios.</p></div>
+            <div class="dish-top"><span class="dish-tag">Batata recheada</span><span class="dish-icon"><i class="icon" data-lucide="flame"></i></span></div>
+            <div><h3>Batata Recheada</h3><p>Consulte os recheios disponíveis e escolha a sua pelo WhatsApp.</p></div>
             <button class="menu-order" type="button" data-quick-order="Batata recheada — consultar recheios"><i class="icon" data-lucide="message-circle"></i> Pedir batata</button>
           </article>
         </div>
-        <p class="menu-note">Sabores e disponibilidade podem variar. Chame a equipe para consultar os detalhes.</p>
+        <p class="menu-note">Para confirmar ingredientes, sabores e disponibilidade, fale com a equipe pelo WhatsApp.</p>
       </div>
     </section>
 
     <section class="about-section" id="sobre">
       <div class="wrap about-grid">
         <div class="about-copy" data-reveal>
-          <p class="eyebrow">A Skina é da casa</p>
           <h2>Chega mais.<br>A mesa é grande.</h2>
-          <p>Um lugar casual para jantar em família, reunir os amigos ou buscar seu pedido no caminho de casa. Tem serviço de mesa, cadeirões para crianças e espaço de mesas acessível para cadeirantes.</p>
-          <p>Prefere ficar por casa? A gente também atende no delivery, com opção de entrega sem contato.</p>
+        <p>Um ambiente familiar para grupos e famílias. Pode aproveitar o salão, retirar no balcão ou pedir delivery.</p>
         </div>
         <div data-reveal>
           <div class="about-rating">
             <strong class="rating-number">4,6</strong>
             <div class="rating-copy">
-              <span class="rating-stars" aria-label="Avaliação 4,6 de 5 no Google"><i class="icon" data-lucide="star"></i><i class="icon" data-lucide="star"></i><i class="icon" data-lucide="star"></i><i class="icon" data-lucide="star"></i><i class="icon" data-lucide="star"></i></span>
-              <strong>Nota no Google</strong>
-              <span>Mais de 210 avaliações</span>
+            <span class="rating-stars"><i class="icon" data-lucide="star"></i></span>
+            <strong>Avaliação no Google</strong>
             </div>
           </div>
           <div class="about-points">
-            <div class="about-point"><i class="icon" data-lucide="heart-handshake"></i><strong>Clima de família</strong><span>Ambiente acolhedor para crianças, grupos e encontros.</span></div>
-            <div class="about-point"><i class="icon" data-lucide="calendar-check"></i><strong>Vai juntar a turma?</strong><span>Aceitamos reservas. Fale com a equipe pelo WhatsApp.</span></div>
+            <div class="about-point"><i class="icon" data-lucide="users"></i><strong>Salão familiar</strong><span>Um lugar para grupos e famílias.</span></div>
+            <div class="about-point"><i class="icon" data-lucide="bike"></i><strong>Delivery, balcão ou salão</strong><span>Escolha como quer receber seu pedido.</span></div>
           </div>
         </div>
       </div>
@@ -484,11 +479,10 @@
     <section class="order-section" id="pedido">
       <div class="wrap order-layout">
         <div class="order-intro" data-reveal>
-          <p class="eyebrow">Seu pedido, do seu jeito</p>
           <h2>Escolhe. Confere. Envia.</h2>
           <p>Monte o pedido aqui e confira o resumo antes de abrir o WhatsApp. A equipe confirma valores, sabores e disponibilidade com você.</p>
           <div class="order-shortcuts">
-            <a href="tel:+551935422251"><i class="icon" data-lucide="phone"></i> Disk entregas · (19) 3542-2251</a>
+            <a href="tel:+551935422251"><i class="icon" data-lucide="phone"></i> (19) 3542-2251</a>
             <a href="tel:+551935429468"><i class="icon" data-lucide="phone"></i> (19) 3542-9468</a>
           </div>
         </div>
@@ -531,7 +525,7 @@
           </div>
           <div class="builder-bottom">
             <label class="builder-label quantity-field">Quantidade
-              <select id="order-quantity" name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+              <input id="order-quantity" name="quantity" type="number" min="1" step="1" value="1" required>
             </label>
             <label class="builder-label">Observações
               <textarea id="order-notes" name="notes" placeholder="Endereço, referência ou algum detalhe"></textarea>
@@ -550,34 +544,26 @@
     <section class="visit-section" id="visite">
       <div class="wrap">
         <div class="section-heading" data-reveal>
-          <p class="eyebrow">Vem pra Skina</p>
           <h2>Na sua esquina, em Araras.</h2>
           <p>Salão para a família, retirada no balcão ou delivery no Jardim José Ometto e região.</p>
         </div>
         <div class="visit-grid">
           <article class="visit-card" data-reveal>
-            <p class="eyebrow">Onde estamos</p>
             <h3>Encontre a Skina</h3>
             <p>Av. Augusta Viola da Costa, 1796<br>Jardim José Ometto, Araras - SP, 13606-020</p>
             <iframe class="map-frame" title="Localização da Skina Pizzaria em Araras" src="https://www.google.com/maps?q=Skina+Pizzaria%2C+Av.+Augusta+Viola+da+Costa%2C+1796%2C+Jardim+Jos%C3%A9+Ometto%2C+Araras+-+SP&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Skina+Pizzaria%2C+Av.+Augusta+Viola+da+Costa%2C+1796%2C+Jardim+Jos%C3%A9+Ometto%2C+Araras%2C+SP" target="_blank" rel="noopener noreferrer"><i class="icon" data-lucide="map-pin"></i> Abrir rota no Google Maps</a>
           </article>
           <article class="visit-card" data-reveal>
-            <p class="eyebrow">Fale com a gente</p>
-            <h3>Pedido, entrega ou reserva</h3>
-            <div class="hours-note"><i class="icon" data-lucide="clock-3"></i> Terça a domingo · 18h30 às 23h · fechado às segundas</div>
+            <h3>Fale com a equipe</h3>
+            <div class="service-note"><i class="icon" data-lucide="utensils"></i> Salão, retirada no balcão e delivery</div>
             <div class="contact-links">
               <a href="https://wa.me/5519986053440" target="_blank" rel="noopener noreferrer"><i class="icon" data-lucide="message-circle"></i> WhatsApp · (19) 98605-3440</a>
-              <a href="tel:+551935422251"><i class="icon" data-lucide="phone"></i> Disk entregas · (19) 3542-2251</a>
+              <a href="tel:+551935422251"><i class="icon" data-lucide="phone"></i> (19) 3542-2251</a>
               <a href="tel:+551935429468"><i class="icon" data-lucide="phone"></i> (19) 3542-9468</a>
             </div>
             <div class="social-links">
               <a href="https://instagram.com/skina.pizzaria" target="_blank" rel="noopener noreferrer"><i class="icon" data-lucide="instagram"></i> @skina.pizzaria</a>
-              <a href="https://www.facebook.com/skinapizzariaepastelaria/" target="_blank" rel="noopener noreferrer"><i class="icon" data-lucide="facebook"></i> Facebook</a>
-            </div>
-            <div class="payment-row" aria-label="Formas de pagamento aceitas">
-              <span class="payment-pill"><i class="icon" data-lucide="credit-card"></i> Crédito e débito</span>
-              <span class="payment-pill"><i class="icon" data-lucide="smartphone"></i> Aproximação e Pix</span>
             </div>
           </article>
         </div>
@@ -590,7 +576,6 @@
       <p>© <span id="current-year"></span> Skina Pizzaria · Araras-SP</p>
       <div class="footer-links">
         <a href="https://instagram.com/skina.pizzaria" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.facebook.com/skinapizzariaepastelaria/" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="https://wa.me/5519986053440" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="#visite">Como chegar</a>
       </div>
@@ -607,8 +592,8 @@
         </span></span>
         <div><h2 id="profile-title">Skina Pizzaria</h2><a href="https://instagram.com/skina.pizzaria" target="_blank" rel="noopener noreferrer">@skina.pizzaria</a></div>
       </div>
-      <div class="profile-rating"><i class="icon" data-lucide="star"></i> 4,6 no Google · mais de 210 avaliações</div>
-      <p class="profile-address" id="profile-address">Av. Augusta Viola da Costa, 1796<br>Jardim José Ometto, Araras - SP, 13606-020<br>Terça a domingo, das 18h30 às 23h.</p>
+      <div class="profile-rating"><i class="icon" data-lucide="star"></i> 4,6 no Google</div>
+      <p class="profile-address" id="profile-address">Av. Augusta Viola da Costa, 1796<br>Jardim José Ometto, Araras - SP, CEP 13606-020</p>
       <div class="profile-actions">
         <a class="profile-wa" href="https://wa.me/5519986053440" target="_blank" rel="noopener noreferrer"><i class="icon" data-lucide="message-circle"></i> WhatsApp · (19) 98605-3440</a>
         <a href="tel:+551935422251"><i class="icon" data-lucide="phone"></i> (19) 3542-2251</a>
@@ -626,7 +611,7 @@
 
       const phone = "5519986053440";
       const pizzaFlavors = ["Skina", "À Moda da Casa", "Americana", "Calabresa", "Portuguesa", "Frango com Catupiry"];
-      const pastryFlavors = ["Queijo", "Carne", "Bauru", "Pizza", "Frango com Catupiry", "Calabresa", "Palmito", "Pastel doce (consultar sabores)"];
+      const pastryFlavors = ["Pastel (informar sabor)"];
       const choices = { type: "Pizza Inteira", service: "Delivery", payment: "PIX" };
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -695,23 +680,6 @@
         window.addEventListener("scroll", update, { passive: true });
         window.addEventListener("resize", update);
         update();
-      }
-
-      function initOpeningStatus() {
-        const formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: "America/Sao_Paulo",
-          weekday: "short",
-          hour: "2-digit",
-          minute: "2-digit",
-          hourCycle: "h23"
-        });
-        const parts = Object.fromEntries(formatter.formatToParts(new Date()).map((part) => [part.type, part.value]));
-        const now = Number(parts.hour) * 60 + Number(parts.minute);
-        const isOpen = parts.weekday !== "Mon" && now >= 1110 && now < 1380;
-        const label = document.querySelector("#open-status-text");
-        const status = document.querySelector("#open-status");
-        status.classList.toggle("is-open", isOpen);
-        label.textContent = isOpen ? "Aberto agora · até às 23h" : parts.weekday === "Mon" ? "Fechado hoje · reabre terça às 18h30" : "Fechado agora · atendimento das 18h30 às 23h";
       }
 
       function initFiltersAndTilt() {
@@ -886,7 +854,6 @@
       document.querySelector("#current-year").textContent = new Date().getFullYear();
       initIcons();
       initScrollProgress();
-      initOpeningStatus();
       initProfileModal();
       initFiltersAndTilt();
       initOrderBuilder();
